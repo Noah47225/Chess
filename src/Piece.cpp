@@ -1,4 +1,4 @@
-#include "Piece.hpp"
+#include "/home/noah/Desktop/Nohan/CS/C++/chess (Copy 2)/include/src/Piece.hpp"
 
 Piece::Piece(PieceType t, Position pos, int team)
     : type(t), team(team), position(pos) {}

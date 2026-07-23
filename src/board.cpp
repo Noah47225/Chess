@@ -1,4 +1,4 @@
-#include "board.hpp"
+#include "/home/noah/Desktop/Nohan/CS/C++/chess (Copy 2)/include/src/board.hpp"
 
 Board::Board() {
   for (int i = 0; i < 8; ++i) {
