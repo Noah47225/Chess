@@ -39,10 +39,7 @@ A C++ chess engine implementation featuring a complete board representation, mov
 
 ### Build Instructions
 
-```bash
-cmake -B build
-cmake --build build
-```
+Build script in the scripts folder or Win,MacOS and Linux
 
 The executable will be created in the project root as `chess`.
 
@@ -70,7 +67,6 @@ int main() {
 }
 ```
 
-### API Overview
 
 #### Board Class
 
@@ -127,7 +123,7 @@ enum class pieceType {
 - Rendering system (in development)
 
 ### Future Features
--GUI using SDL2
+- GUI using SDL2
 - Check and checkmate detection
 - Turn management
 - Game state persistence
