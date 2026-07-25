@@ -1,4 +1,7 @@
-#include "/home/noah/Desktop/Nohan/CS/C++/chess (Copy 2)/include/src/board.hpp"
+#include "chess/Board.hpp"
+#include "chess/moveData.hpp"
+#include "chess/Position.hpp"
+#include <iostream>
 
 Board::Board() {
   for (int i = 0; i < 8; ++i) {
@@ -8,33 +11,33 @@ Board::Board() {
   }
 
   // BLACK BACK ROW
-  squares[0][0] = new Piece(PieceType::Rook, {0, 0}, 0);
-  squares[0][1] = new Piece(PieceType::Knight, {0, 1}, 0);
-  squares[0][2] = new Piece(PieceType::Bishop, {0, 2}, 0);
-  squares[0][3] = new Piece(PieceType::Queen, {0, 3}, 0);
-  squares[0][4] = new Piece(PieceType::King, {0, 4}, 0);
-  squares[0][5] = new Piece(PieceType::Bishop, {0, 5}, 0);
-  squares[0][6] = new Piece(PieceType::Knight, {0, 6}, 0);
-  squares[0][7] = new Piece(PieceType::Rook, {0, 7}, 0);
+  squares[0][0] = new Piece(pieceType::Rook, {0, 0}, 0);
+  squares[1][0] = new Piece(pieceType::Knight, {1, 0}, 0);
+  squares[2][0] = new Piece(pieceType::Bishop, {2, 0}, 0);
+  squares[3][0] = new Piece(pieceType::Queen, {3, 0}, 0);
+  squares[4][0] = new Piece(pieceType::King, {4, 0}, 0);
+  squares[5][0] = new Piece(pieceType::Bishop, {5, 0}, 0);
+  squares[6][0] = new Piece(pieceType::Knight, {6, 0}, 0);
+  squares[7][0] = new Piece(pieceType::Rook, {7, 0}, 0);
 
   // BLACK PAWNS
   for (int i = 0; i < 8; i++) {
-    squares[1][i] = new Piece(PieceType::Pawn, {1, i}, 0);
+    squares[i][1] = new Piece(pieceType::Pawn, {i, 1}, 0);
   }
   // WHITE PAWNS
   for (int i = 0; i < 8; i++) {
-    squares[6][i] = new Piece(PieceType::Pawn, {6, i}, 1);
+    squares[i][6] = new Piece(pieceType::Pawn, {i, 6}, 1);
   }
 
   // WHITE BACK ROW
-  squares[7][0] = new Piece(PieceType::Rook, {7, 0}, 1);
-  squares[7][1] = new Piece(PieceType::Knight, {7, 1}, 1);
-  squares[7][2] = new Piece(PieceType::Bishop, {7, 2}, 1);
-  squares[7][3] = new Piece(PieceType::Queen, {7, 3}, 1);
-  squares[7][4] = new Piece(PieceType::King, {7, 4}, 1);
-  squares[7][5] = new Piece(PieceType::Bishop, {7, 5}, 1);
-  squares[7][6] = new Piece(PieceType::Knight, {7, 6}, 1);
-  squares[7][7] = new Piece(PieceType::Rook, {7, 7}, 1);
+  squares[0][7] = new Piece(pieceType::Rook, {0, 7}, 1);
+  squares[1][7] = new Piece(pieceType::Knight, {1, 7}, 1);
+  squares[2][7] = new Piece(pieceType::Bishop, {2, 7}, 1);
+  squares[3][7] = new Piece(pieceType::Queen, {3, 7}, 1);
+  squares[4][7] = new Piece(pieceType::King, {4, 7}, 1);
+  squares[5][7] = new Piece(pieceType::Bishop, {5, 7}, 1);
+  squares[6][7] = new Piece(pieceType::Knight, {6, 7}, 1);
+  squares[7][7] = new Piece(pieceType::Rook, {7, 7}, 1);
 }
 
 Piece *Board::getPiece(int x, int y) const { return squares[x][y]; }
@@ -55,34 +58,93 @@ bool Board::movePiece(int newX, int newY, int oldX, int oldY) {
 
   return true;
 }
-std::vector<std::pair<int, int>> Board::movesOfPiece(int x, int y) const {
-  if (squares[x][y] == nullptr) {
-    THROW_ERROR("**Invalid move Square empty***:  ");
-    return {};
-  }
-  std::vector<std::pair<int, int>> validMoves;
 
-  Piece *movingPiece = squares[x][y];
-
-  for (const auto &move : movingPiece->getPlays()) {
-    int endingX = x + move.first;
-    int endingY = y + move.second;
-
-    if (endingX < 0 || endingX >= 8 || endingY < 0 || endingY >= 8) {
-      continue;
-    }
-
-    Piece *target = squares[endingX][endingY];
-
-    // Empty square
-    if (target == nullptr) {
-      validMoves.push_back({endingX, endingY});
-    }
-    // Enemy piece
-    else if (target->getTeam() != movingPiece->getTeam()) {
-      validMoves.push_back({endingX, endingY});
-    }
-  }
-
-  return validMoves;
+Board::~Board() {
+  clearBoard();
 }
+
+void Board::clearBoard() {
+  for (int x = 0; x < 8; ++x) {
+    for (int y = 0; y < 8; ++y) {
+      delete squares[x][y];
+      squares[x][y] = nullptr;
+    }
+  }
+
+  for (Piece* piece : takenPieces) {
+    delete piece;
+  }
+  takenPieces.clear();
+}
+
+void Board::placePiece(pieceType type, int x, int y, int team) {
+  if (x < 0 || x >= 8 || y < 0 || y >= 8) {
+    THROW_ERROR("Invalid position");
+  }
+
+  delete squares[x][y];
+  squares[x][y] = new Piece(type, {x, y}, team);
+}
+
+void Board::setPiece(int x, int y) {
+  if (x < 0 || x >= 8 || y < 0 || y >= 8) {
+    THROW_ERROR("Invalid position");
+  }
+  delete squares[x][y];
+  squares[x][y] = nullptr;
+}
+
+std::vector<Position> Board::getAvailableMoves(int x, int y) const {
+    Piece* piece = getPiece(x, y);
+    if (piece == nullptr) {
+        return {};
+    }
+
+    MoveData moveData;
+    pieceType type = piece->getType();
+
+    switch (type) {
+        case pieceType::Queen:  moveData = QueenMoves;  break;
+        case pieceType::Rook:   moveData = RookMoves;   break;
+        case pieceType::Bishop: moveData = BishopMoves; break;
+        case pieceType::Knight: moveData = KnightMoves; break;
+        case pieceType::King:   moveData = KingMoves;   break;
+        case pieceType::Pawn:
+            moveData = (piece->getTeam() == 0) ? WhitePawnMoves : BlackPawnMoves;
+            break;
+        default:
+            return {};
+    }
+
+    int team = piece->getTeam();
+    std::vector<Position> availableMoves;
+
+    for (const auto& moveLine : moveData) {
+        for (const auto& move : moveLine) {
+            int newX = x + move.x;
+            int newY = y + move.y;
+
+            if (!(newX >= 0 && newX < 8 && newY >= 0 && newY < 8)) {
+                break;
+            }
+
+            Piece* targetPiece = getPiece(newX, newY);
+
+            if (targetPiece == nullptr) {
+                availableMoves.push_back({newX, newY});
+                continue;
+            }
+
+            if (targetPiece->getTeam() == team) {
+                break;
+            } else {
+                availableMoves.push_back({newX, newY});
+                break;
+            }
+        }
+    }
+
+    return availableMoves;
+}
+
+  

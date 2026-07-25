@@ -1,3 +1,5 @@
+#include "render/render.hpp"
+
 // Constructs the renderer using the provided board state.
 // The board is referenced but not owned by this class.
 Render::Render(const Board* board)

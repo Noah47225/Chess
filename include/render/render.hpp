@@ -1,6 +1,6 @@
 #pragma once
 
-#include "board.hpp"
+#include "chess/Board.hpp"
 
 class Render {
 public:
