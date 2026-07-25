@@ -2,14 +2,16 @@
 
 A C++ chess engine implementation featuring a complete board representation, move generation, and piece management system.
 
-## Features
+### Prerequisites
+- C++20 compatible compiler
+- CMake 3.16 or higher
 
-- **Complete Board State**: 8x8 chess board with full piece placement and movement tracking
-- **Piece Management**: Support for all standard chess pieces (King, Queen, Rook, Bishop, Knight, Pawn)
-- **Move Generation**: Calculates legal moves for each piece type based on chess rules
-- **Team Support**: Distinguishes between two teams (black and white)
-- **Captured Pieces Tracking**: Maintains a record of captured pieces
-- **Position Validation**: Ensures moves and placements stay within board boundaries
+### Build Instructions
+
+Build script in the scripts folder or Win,MacOS and Linux
+
+The executable will be created in the project root as `chess`.
+
 
 ## Project Structure
 
@@ -30,18 +32,6 @@ A C++ chess engine implementation featuring a complete board representation, mov
 │   └── render.hpp
 └── CMakeLists.txt         # Build configuration
 ```
-
-## Building
-
-### Prerequisites
-- C++20 compatible compiler
-- CMake 3.16 or higher
-
-### Build Instructions
-
-Build script in the scripts folder or Win,MacOS and Linux
-
-The executable will be created in the project root as `chess`.
 
 ## Usage
 
