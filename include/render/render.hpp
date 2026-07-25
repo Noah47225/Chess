@@ -1,15 +1,22 @@
 #pragma once
-
+#include <SDL2/SDL.h>
+#include <optional>
+#include <vector>
 #include "chess/Board.hpp"
 
-class Render {
+class Renderer {
 public:
-    explicit Render(const Board* board);
-    ~Render();
+    Renderer(SDL_Renderer* renderer);
 
-    void update();
-    void quit();
+    void draw(const Board& board,
+              const std::optional<Position>& selected,
+              const std::vector<Position>& availableMoves);
 
 private:
-    const Board* board_;
+    SDL_Renderer* renderer_;
+
+    void drawSquares(const std::optional<Position>& selected,
+                      const std::vector<Position>& availableMoves);
+    void drawPieces(const Board& board);
+    void drawPiece(int x, int y, const Piece* piece);
 };
